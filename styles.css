@@ -64,9 +64,7 @@
 
   /* FACT TAG */
   .fact-tag { display: inline-block; font-size: 10px; font-weight: 600; background: #f3f4f6; color: var(--muted); padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; margin-bottom: 8px; }
-  .derived-tag { display: inline-block; font-size: 10px; font-weight: 600; background: #ecfeff; color: #0f766e; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; margin-bottom: 8px; }
   .assumption-tag { display: inline-block; font-size: 10px; font-weight: 600; background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; margin-bottom: 8px; }
-  .external-tag { display: inline-block; font-size: 10px; font-weight: 600; background: #fff7ed; color: #c2410c; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; margin-bottom: 8px; }
 
   /* TABLE */
   table { width: 100%; border-collapse: collapse; font-size: 13px; }

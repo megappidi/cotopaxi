@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Cotopaxi Investment Case</title>
-<link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
+
+<!-- NAV -->
 <nav class="nav">
   <div class="nav-title">Cotopaxi Investment Case</div>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="showPage('p1', this)">1 - The Situation</button>
-    <button class="nav-tab" onclick="showPage('p2', this)">2 - The Model</button>
-    <button class="nav-tab" onclick="showPage('p3', this)">3 - The Verdict</button>
-    <button class="nav-tab" onclick="showPage('p4', this)">4 - Audit</button>
+    <button class="nav-tab active" onclick="showPage('p1', this)">1 — The Situation</button>
+    <button class="nav-tab" onclick="showPage('p2', this)">2 — The Model</button>
+    <button class="nav-tab" onclick="showPage('p3', this)">3 — The Verdict</button>
+    <button class="nav-tab" onclick="showPage('p4', this)">4 — Deep Dive</button>
   </div>
 </nav>
 
+<!-- ═══════════════════════════════════════════════════════ PAGE 1 ═══ -->
 <div id="p1" class="page active">
-  <div class="page-title">The Situation - What The Data Says</div>
-  <div class="page-sub">This page is anchored to the case PDF. Derived values are labeled separately from case facts.</div>
+  <div class="page-title">The Situation — What the data says</div>
+  <div class="page-sub">Company snapshot, growth trajectory, retention data, and investment structure — the foundation of the analysis.</div>
 
-  <div class="section-title">Company Snapshot</div>
+  <!-- Top stat row -->
+  <div class="section-title">Company snapshot</div>
   <div class="row col4" style="margin-bottom:28px">
     <div class="card-sm">
       <div class="stat-label">Current revenue</div>
@@ -33,36 +37,54 @@
       <div class="stat-label">Gross margin</div>
       <div class="stat-value t-amber">54%</div>
       <div class="stat-sub">Down from 58% two years ago</div>
-      <span class="badge-gray stat-badge">Case fact</span>
+      <span class="badge-amber stat-badge">Compressing ↓</span>
     </div>
     <div class="card-sm">
       <div class="stat-label">EBITDA margin</div>
       <div class="stat-value">10%</div>
-      <div class="stat-sub">Equals $11.8M EBITDA</div>
+      <div class="stat-sub">= $11.8M profit on $118M revenue</div>
       <span class="badge-gray stat-badge">Case fact</span>
     </div>
     <div class="card-sm">
       <div class="stat-label">Marketing spend</div>
       <div class="stat-value t-red">24%</div>
-      <div class="stat-sub">About $28.3M per year</div>
-      <span class="badge-red stat-badge">Derived</span>
+      <div class="stat-sub">of revenue = $28.3M/year</div>
+      <span class="badge-red stat-badge">High</span>
     </div>
   </div>
 
   <div class="row col2">
+    <!-- Revenue deceleration -->
     <div class="card">
-      <div class="section-title">Problem 1 - Growth Is Decelerating</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">To reach $300M in five years, Cotopaxi needs about 20.5% CAGR. Recent growth slowed from 38% to 21% to 14%.</div>
+      <div class="section-title">Problem 1 — Revenue growth is decelerating</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">To hit $300M in 5 years requires <strong style="color:var(--ink)">20.5% CAGR every year</strong>. The trend is going the wrong direction.</div>
       <div id="p1RevChart"></div>
       <div class="legend">
-        <div class="legend-item"><div class="dot" style="background:#16324f"></div>Historical revenue</div>
-        <div class="legend-item"><div class="dot" style="background:#d1d5db;border:1.5px dashed #9ca3af"></div>Required path to $300M</div>
+        <div class="legend-item"><div class="dot" style="background:#16324f"></div>Revenue ($M)</div>
+        <div class="legend-item"><div class="dot" style="background:#d1d5db;border:1.5px dashed #9ca3af"></div>Required $300M path</div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="row col3" style="margin-bottom:0;gap:10px">
+          <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px">
+            <div style="font-size:11px;color:var(--muted)">Year 1 growth</div>
+            <div style="font-size:22px;font-weight:700;color:var(--green)">+38%</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px">
+            <div style="font-size:11px;color:var(--muted)">Year 2 growth</div>
+            <div style="font-size:22px;font-weight:700;color:var(--amber)">+21%</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:#fef2f2;border-radius:8px">
+            <div style="font-size:11px;color:var(--muted)">Year 3 growth</div>
+            <div style="font-size:22px;font-weight:700;color:var(--red)">+14%</div>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- Retention problem -->
     <div class="card">
-      <div class="section-title">Problem 2 - Retention Is Weakening</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Repeat behavior is getting worse while CAC is rising.</div>
+      <div class="section-title">Problem 2 — Customers are not coming back</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Each new cohort is less loyal than the last. And it costs more every year to get each new customer.</div>
       <table>
         <thead>
           <tr>
@@ -73,47 +95,69 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Year 1 customers</td><td style="color:var(--green);font-weight:600">42%</td><td>34%</td><td>28%</td></tr>
-          <tr><td>Year 2 customers</td><td style="color:var(--amber);font-weight:600">38%</td><td>29%</td><td style="color:var(--muted)">-</td></tr>
-          <tr><td>Year 3 customers</td><td style="color:var(--red);font-weight:600">31%</td><td style="color:var(--muted)">-</td><td style="color:var(--muted)">-</td></tr>
+          <tr>
+            <td>Year 1 customers</td>
+            <td style="color:var(--green);font-weight:600">42%</td>
+            <td>34%</td>
+            <td>28%</td>
+          </tr>
+          <tr>
+            <td>Year 2 customers</td>
+            <td style="color:var(--amber);font-weight:600">38%</td>
+            <td>29%</td>
+            <td style="color:var(--muted)">—</td>
+          </tr>
+          <tr>
+            <td>Year 3 customers</td>
+            <td style="color:var(--red);font-weight:600">31%</td>
+            <td style="color:var(--muted)">—</td>
+            <td style="color:var(--muted)">—</td>
+          </tr>
         </tbody>
       </table>
       <hr>
       <div class="row col3" style="margin-bottom:0;gap:10px">
-        <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px"><div style="font-size:11px;color:var(--muted)">CAC Year 1</div><div style="font-size:20px;font-weight:700;color:var(--green)">$32</div></div>
-        <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px"><div style="font-size:11px;color:var(--muted)">CAC Year 2</div><div style="font-size:20px;font-weight:700;color:var(--amber)">$37</div></div>
-        <div style="text-align:center;padding:12px;background:#fef2f2;border-radius:8px"><div style="font-size:11px;color:var(--muted)">CAC Year 3</div><div style="font-size:20px;font-weight:700;color:var(--red)">$44</div></div>
+        <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px">
+          <div style="font-size:11px;color:var(--muted)">CAC Year 1</div>
+          <div style="font-size:20px;font-weight:700;color:var(--green)">$32</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:#f9fafb;border-radius:8px">
+          <div style="font-size:11px;color:var(--muted)">CAC Year 2</div>
+          <div style="font-size:20px;font-weight:700;color:var(--amber)">$37</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:#fef2f2;border-radius:8px">
+          <div style="font-size:11px;color:var(--muted)">CAC Year 3</div>
+          <div style="font-size:20px;font-weight:700;color:var(--red)">$44</div>
+        </div>
       </div>
       <div style="margin-top:12px;font-size:12px;color:var(--muted);background:#fef2f2;padding:10px 14px;border-radius:8px">
-        <div class="derived-tag">DERIVED FROM PDF FACTS</div>
-        <strong style="color:var(--red)">Leaky bucket:</strong> about 570K DTC customers, about 394K lost customers per year, and about $17.3M replacement CAC burden at current economics.
+        <strong style="color:var(--red)">The leaky bucket:</strong> ~570K DTC customers. 69% of most recent cohort don't return. Cost to replace them: ~$17M/year — just to stand still. AOV is flat at $120.
       </div>
     </div>
   </div>
 
+  <!-- Channel + Investment -->
   <div class="row col2">
     <div class="card">
-      <div class="section-title">Problem 3 - Channel Mix Matters</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">The case says wholesale gross margins are 10-12 points below DTC. That turns channel mix into a profit-quality question.</div>
+      <div class="section-title">Problem 3 — Management's growth plan has a margin problem</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Management wants to double wholesale in 24 months to accelerate scale. Here's why that's risky.</div>
       <div id="p1MixChart"></div>
       <hr>
       <div class="row col2" style="gap:12px;margin-bottom:0">
         <div class="card-green">
-          <div class="derived-tag">DERIVED</div>
-          <div style="font-size:11px;font-weight:600;color:var(--green)">DTC - 58% of revenue</div>
-          <div style="font-size:13px;color:#166534;margin-top:6px;line-height:1.5">Implied DTC gross margin is roughly 60%. DTC preserves customer ownership and retention upside.</div>
+          <div style="font-size:11px;font-weight:600;color:var(--green)">DTC — 58% of revenue</div>
+          <div style="font-size:13px;color:#166534;margin-top:6px;line-height:1.5">Higher margin (~59%). Cotopaxi owns the customer relationship. Can email, retain, build loyalty.</div>
         </div>
         <div class="card-red">
-          <div class="derived-tag">DERIVED</div>
-          <div style="font-size:11px;font-weight:600;color:var(--red)">Wholesale - 42% of revenue</div>
-          <div style="font-size:13px;color:#991b1b;margin-top:6px;line-height:1.5">Implied wholesale gross margin is roughly 49-50%. Scale may come faster, but margin quality is lower.</div>
+          <div style="font-size:11px;font-weight:600;color:var(--red)">Wholesale — 42% of revenue</div>
+          <div style="font-size:13px;color:#991b1b;margin-top:6px;line-height:1.5">10-12pt lower margin (~48%). Retailer takes a cut. No customer data. Prone to discounting.</div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">Investment Structure</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">These assumptions are explicitly fixed in the case brief.</div>
+      <div class="section-title">Investment structure — fixed assumptions from brief</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">These are given in the case. They determine how Bain makes money.</div>
       <div class="row col2" style="gap:12px;margin-bottom:16px">
         <div class="card-blue">
           <div style="font-size:11px;font-weight:600;color:#1d4ed8">Entry price</div>
@@ -123,226 +167,606 @@
         <div class="card-blue">
           <div style="font-size:11px;font-weight:600;color:#1d4ed8">Exit assumption</div>
           <div style="font-size:22px;font-weight:700;margin-top:6px">10x EBITDA</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px">Five-year hold, same multiple</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">In 5 years. Same multiple held constant.</div>
         </div>
       </div>
       <div style="font-size:13px;color:var(--muted);background:#f9fafb;padding:14px;border-radius:8px;line-height:1.7">
-        <div class="derived-tag">DERIVED</div>
-        <strong style="color:var(--ink)">Return math:</strong> a 3.0x outcome would require about $354M exit value, or about $35.4M EBITDA. At 10% EBITDA margin that implies about $354M revenue; at 12% margin it implies about $295M revenue.
+        <strong style="color:var(--ink)">What this means:</strong> To get a 3x return, Bain needs to exit at $354M. That requires year-5 EBITDA of $35.4M. At 10% margin that needs $354M revenue. At 12% margin it needs $295M revenue.<br><br>
+        <strong style="color:var(--ink)">The lever:</strong> Margin matters as much as revenue. A company at $300M revenue with 8% EBITDA exits at $240M. The same company at 12% exits at $360M. Channel mix determines which future you get.
       </div>
     </div>
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════════ PAGE 2 ═══ -->
 <div id="p2" class="page">
   <div class="page-title">The Model</div>
-  <div class="page-sub"><span class="fact-tag">CASE FACT</span> <span class="derived-tag">DERIVED</span> <span class="assumption-tag">MODELED</span> The sliders below are modeled assumptions, not PDF facts.</div>
+  <div class="page-sub">
+    <span style="background:#f3f4f6;color:var(--muted);font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;margin-right:8px">CASE FACT</span> numbers are fixed from the brief.
+    <span style="background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;margin:0 8px">MODELED</span> numbers reflect the analytical framework. Use the preset scenarios or build a custom view.
+  </div>
 
+  <!-- Scenario tabs -->
   <div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap">
-    <button onclick="applyScenario('base')" id="tab-base" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:#fff">Base</button>
+    <button onclick="applyScenario('base')" id="tab-base" class="scen-tab active-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:#fff">Base</button>
     <button onclick="applyScenario('upside')" id="tab-upside" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Upside</button>
     <button onclick="applyScenario('downside')" id="tab-downside" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Downside</button>
-    <button onclick="applyScenario('mgmt')" id="tab-mgmt" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #fca5a5;background:#fff;color:var(--red)">Mgmt plan</button>
-    <button onclick="applyScenario('bcdi')" id="tab-bcdi" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #86efac;background:#fff;color:var(--green)">BCDI plan</button>
+    <button onclick="applyScenario('mgmt')" id="tab-mgmt" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #fca5a5;background:#fef2f2;color:var(--red)">Mgmt plan</button>
+    <button onclick="applyScenario('bcdi')" id="tab-bcdi" class="scen-tab" style="padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #86efac;background:#f0fdf4;color:var(--green)">BCDI plan ✓</button>
   </div>
 
   <div class="row col2">
+    <!-- Left: sliders -->
     <div>
-      <div class="section-title" style="margin-bottom:12px">Case Facts</div>
+      <!-- Fixed facts -->
+      <div class="section-title" style="margin-bottom:12px">Case facts — fixed from brief</div>
       <div class="row col3" style="gap:10px;margin-bottom:20px">
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">Revenue</div><div style="font-size:20px;font-weight:700;margin-top:4px">$118M</div></div>
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">EBITDA margin</div><div style="font-size:20px;font-weight:700;margin-top:4px">10%</div></div>
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">DTC mix</div><div style="font-size:20px;font-weight:700;margin-top:4px">58%</div></div>
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">Wholesale mix</div><div style="font-size:20px;font-weight:700;margin-top:4px">42%</div></div>
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">AOV</div><div style="font-size:20px;font-weight:700;margin-top:4px">$120</div></div>
-        <div class="card-sm" style="background:#f9fafb"><div class="fact-tag">CASE FACT</div><div class="stat-label">Latest CAC</div><div style="font-size:20px;font-weight:700;margin-top:4px">$44</div></div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">Current revenue</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">$118M</div>
+        </div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">Gross margin</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">54%</div>
+        </div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">EBITDA margin</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">10%</div>
+        </div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">DTC / Wholesale</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">58/42</div>
+        </div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">AOV</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">$120</div>
+        </div>
+        <div class="card-sm" style="background:#f9fafb">
+          <div class="fact-tag">CASE FACT</div>
+          <div class="stat-label">Latest CAC</div>
+          <div style="font-size:20px;font-weight:700;margin-top:4px">$44</div>
+        </div>
       </div>
 
-      <div class="section-title" style="margin-bottom:12px">Modeled Inputs</div>
+      <!-- Adjustable assumptions -->
+      <div class="section-title" style="margin-bottom:12px">Modeled inputs — adjustable</div>
       <div class="card">
-        <div class="slider-block"><div class="assumption-tag">MODELED INPUT</div><div class="slider-row"><span class="slider-label">Annual revenue growth rate</span><span class="slider-val" id="vGrowth">16%</span></div><input type="range" id="sGrowth" min="5" max="30" step="0.5" value="16" oninput="renderModel()"><div class="slider-desc">The required CAGR to reach $300M is about 20.5%.</div></div>
+        <div class="slider-block">
+          <div class="assumption-tag">MODELED INPUT</div>
+          <div class="slider-row">
+            <span class="slider-label">Annual revenue growth rate</span>
+            <span class="slider-val" id="vGrowth">16%</span>
+          </div>
+          <input type="range" id="sGrowth" min="5" max="30" step="0.5" value="16" oninput="render()">
+          <div class="slider-desc">Required CAGR to hit $300M is 20.5%. Current trajectory is 14% and falling. What do you believe is achievable?</div>
+        </div>
+
         <hr style="margin:16px 0">
-        <div class="slider-block"><div class="assumption-tag">MODELED INPUT</div><div class="slider-row"><span class="slider-label">Forward EBITDA margin</span><span class="slider-val" id="vEbitda">10%</span></div><input type="range" id="sEbitda" min="5" max="18" step="0.5" value="10" oninput="renderModel()"><div class="slider-desc">Current EBITDA margin is 10%. Any forward value here is a modeled assumption.</div></div>
+
+        <div class="slider-block">
+          <div class="assumption-tag">MODELED INPUT</div>
+          <div class="slider-row">
+            <span class="slider-label">Forward EBITDA margin</span>
+            <span class="slider-val" id="vEbitda">10%</span>
+          </div>
+          <input type="range" id="sEbitda" min="5" max="18" step="0.5" value="10" oninput="render()">
+          <div class="slider-desc">Current is 10%. Wholesale doubling would compress to ~8%. Fixing DTC + retention could expand to 12%+.</div>
+        </div>
+
         <hr style="margin:16px 0">
-        <div class="slider-block"><div class="assumption-tag">MODELED INPUT</div><div class="slider-row"><span class="slider-label">DTC mix</span><span class="slider-val" id="vDtc">58%</span></div><input type="range" id="sDtc" min="30" max="80" step="1" value="58" oninput="renderModel()"><div class="slider-desc">Higher DTC generally supports better margin and stronger customer ownership.</div></div>
+
+        <div class="slider-block">
+          <div class="assumption-tag">MODELED INPUT</div>
+          <div class="slider-row">
+            <span class="slider-label">DTC mix (wholesale fills remainder)</span>
+            <span class="slider-val" id="vDtc">58%</span>
+          </div>
+          <input type="range" id="sDtc" min="30" max="80" step="1" value="58" oninput="render()">
+          <div class="slider-desc">Management wants to double wholesale → DTC drops to ~42%. BCDI plan protects DTC at 60%+.</div>
+        </div>
+
         <hr style="margin:16px 0">
-        <div class="slider-block"><div class="assumption-tag">MODELED INPUT</div><div class="slider-row"><span class="slider-label">Forward CAC</span><span class="slider-val" id="vCac">$44</span></div><input type="range" id="sCac" min="20" max="70" step="1" value="44" oninput="renderModel()"><div class="slider-desc">Current CAC is $44. Lower CAC reduces the replacement burden from churn.</div></div>
+
+        <div class="slider-block">
+          <div class="assumption-tag">MODELED INPUT</div>
+          <div class="slider-row">
+            <span class="slider-label">Forward CAC (cost per new customer)</span>
+            <span class="slider-val" id="vCac">$44</span>
+          </div>
+          <input type="range" id="sCac" min="20" max="70" step="1" value="44" oninput="render()">
+          <div class="slider-desc">Currently $44 and rising. Lower CAC = less money burned replacing lost customers. Fixing retention is the fastest way to reduce effective CAC pressure.</div>
+        </div>
       </div>
     </div>
+
+    <!-- Right: live outputs -->
     <div>
-      <div class="section-title" style="margin-bottom:12px">Live Modeled Outputs</div>
+      <div class="section-title" style="margin-bottom:12px">Live model outputs</div>
+
+      <!-- Key outputs -->
       <div class="row col2" style="gap:12px;margin-bottom:16px">
-        <div class="card-sm"><div class="stat-label">Year-5 revenue</div><div class="stat-value" id="oRev5">-</div><div class="stat-sub" id="oRev5sub">-</div></div>
-        <div class="card-sm"><div class="stat-label">Year-5 EBITDA</div><div class="stat-value" id="oEbitda5">-</div><div class="stat-sub" id="oEbitda5sub">-</div></div>
-        <div class="card-sm"><div class="stat-label">Exit value</div><div class="stat-value" id="oExit">-</div><div class="stat-sub">10x year-5 EBITDA</div></div>
-        <div class="card-sm"><div class="stat-label">Return on $118M</div><div class="stat-value" id="oReturn">-</div><div class="stat-sub" id="oReturnSub">-</div></div>
+        <div class="card-sm">
+          <div class="stat-label">Year-5 revenue</div>
+          <div class="stat-value" id="oRev5">—</div>
+          <div class="stat-sub" id="oRev5sub">—</div>
+        </div>
+        <div class="card-sm">
+          <div class="stat-label">Year-5 EBITDA</div>
+          <div class="stat-value" id="oEbitda5">—</div>
+          <div class="stat-sub" id="oEbitda5sub">—</div>
+        </div>
+        <div class="card-sm">
+          <div class="stat-label">Exit value (10x EBITDA)</div>
+          <div class="stat-value" id="oExit">—</div>
+          <div class="stat-sub">Based on year-5 EBITDA</div>
+        </div>
+        <div class="card-sm">
+          <div class="stat-label">Return on $118M</div>
+          <div class="stat-value" id="oReturn">—</div>
+          <div class="stat-sub" id="oReturnSub">—</div>
+        </div>
       </div>
 
+      <!-- Channel mix visual -->
       <div class="card" style="margin-bottom:16px">
-        <div class="section-title" style="margin-bottom:10px">Channel Mix</div>
+        <div class="section-title" style="margin-bottom:10px">Channel mix</div>
         <div id="mixBar"></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px">
-          <span>Modeled mix</span>
+          <span>Higher DTC = better margin + customer ownership</span>
           <span id="mixLabel">58% DTC / 42% Wholesale</span>
         </div>
       </div>
 
+      <!-- Leaky bucket — 3 column comparison -->
       <div class="card" style="margin-bottom:16px">
-        <div class="section-title" style="margin-bottom:4px">Leaky Bucket</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6">Formula: DTC revenue / $120 AOV = customers; customers x churn rate = lost customers; lost customers x CAC = replacement cost.</div>
+        <div class="section-title" style="margin-bottom:4px">Leaky bucket — annual CAC pressure from churn</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.5">
+          How much does Cotopaxi spend each year just replacing customers who already left?
+          <b>DTC slider</b> changes how many customers they own.
+          <b>CAC slider</b> changes what each replacement costs.
+          Mgmt and BCDI columns are fixed reference points.
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:14px;padding:8px 10px;background:#f9fafb;border-radius:6px">
+          Formula: DTC revenue ÷ $120 AOV = customers → × churn rate = lost → × CAC = replacement cost.
+          More DTC customers is good — it means more relationships to build loyalty with. The goal is to reduce churn rate, not reduce customers.
+        </div>
+
+        <!-- Column headers -->
         <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:8px;margin-bottom:8px">
           <div></div>
-          <div style="text-align:center;padding:6px;background:#eff6ff;border-radius:6px;font-size:11px;font-weight:700;color:#1d4ed8">Your model</div>
-          <div style="text-align:center;padding:6px;background:#fef2f2;border-radius:6px;font-size:11px;font-weight:700;color:var(--red)">Mgmt</div>
-          <div style="text-align:center;padding:6px;background:#f0fdf4;border-radius:6px;font-size:11px;font-weight:700;color:var(--green)">BCDI</div>
+          <div style="text-align:center;padding:6px;background:#eff6ff;border-radius:6px;font-size:11px;font-weight:700;color:#1d4ed8">YOUR SCENARIO<br><span style="font-weight:400;color:var(--muted)">sliders above</span></div>
+          <div style="text-align:center;padding:6px;background:#fef2f2;border-radius:6px;font-size:11px;font-weight:700;color:var(--red)">MGMT PLAN<br><span style="font-weight:400;color:var(--muted)">42% DTC · $50 CAC · 27% ret.</span></div>
+          <div style="text-align:center;padding:6px;background:#f0fdf4;border-radius:6px;font-size:11px;font-weight:700;color:var(--green)">BCDI PLAN<br><span style="font-weight:400;color:var(--muted)">62% DTC · $38 CAC · 40% ret.</span></div>
         </div>
+
+        <!-- Rows -->
         <div id="bucketRows"></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:12px;padding:10px 12px;background:#f9fafb;border-radius:8px;line-height:1.6" id="oBucketNote">-</div>
+
+        <!-- Insight -->
+        <div style="font-size:12px;color:var(--muted);margin-top:12px;padding:10px 12px;background:#f9fafb;border-radius:8px;line-height:1.6" id="oBucketNote">—</div>
       </div>
 
+      <!-- 5-year forecast table -->
       <div class="card">
-        <div class="section-title" style="margin-bottom:10px">5-Year Forecast</div>
+        <div class="section-title" style="margin-bottom:10px">5-year forecast</div>
         <table id="forecastTable"></table>
+        <div style="font-size:11px;color:var(--muted);margin-top:10px">* Growth rate and margins held constant at the modeled inputs above.</div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════════ PAGE 3 ═══ -->
 <div id="p3" class="page">
   <div class="page-title">The Verdict</div>
-  <div class="page-sub">This page compares two modeled paths. The management path rounds to about $300M, but the exact modeled value is about $299.8M.</div>
+  <div class="page-sub">Same starting point. Two very different outcomes. The channel mix decision alone drives a $61M difference in what BCDI walks away with.</div>
 
+  <!-- Verdict banner -->
   <div class="verdict-bar verdict-yes" style="margin-bottom:24px">
     <div>
       <div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.05em">Recommendation</div>
-      <div style="font-size:22px;font-weight:700;margin-top:6px;color:#14532d">Conditional invest, with channel and retention guardrails</div>
-      <div style="font-size:13px;color:#166534;margin-top:6px;line-height:1.6">The modeled BCDI path creates the better exit despite lower revenue, because the margin profile is stronger.</div>
+      <div style="font-size:22px;font-weight:700;margin-top:6px;color:#14532d">Conditional invest — with BCDI guardrails</div>
+      <div style="font-size:13px;color:#166534;margin-top:6px;line-height:1.6">Fix retention first. Protect DTC. Support the new CEO. Let the mission drive the margin.</div>
     </div>
     <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:center">
-      <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600">Entry</div><div style="font-size:28px;font-weight:700;margin-top:4px">$118M</div><div style="font-size:11px;color:var(--muted)">10x current EBITDA</div></div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600;letter-spacing:0.04em">Entry</div>
+        <div style="font-size:28px;font-weight:700;margin-top:4px">$118M</div>
+        <div style="font-size:11px;color:var(--muted)">10x current EBITDA</div>
+      </div>
       <div style="width:1px;height:48px;background:var(--line)"></div>
-      <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600">BCDI exit</div><div style="font-size:28px;font-weight:700;margin-top:4px;color:var(--green)" id="v3Exit">$301.2M</div><div style="font-size:11px;color:var(--muted)">Modeled</div></div>
-      <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600">BCDI return</div><div style="font-size:36px;font-weight:700;margin-top:4px;color:var(--green)" id="v3Return">2.55x</div><div style="font-size:11px;color:var(--muted)">Modeled</div></div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600;letter-spacing:0.04em">BCDI exit</div>
+        <div style="font-size:28px;font-weight:700;margin-top:4px;color:var(--green)" id="v3Exit">$301M</div>
+        <div style="font-size:11px;color:var(--muted)">10x year-5 EBITDA</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600;letter-spacing:0.04em">BCDI return</div>
+        <div style="font-size:36px;font-weight:700;margin-top:4px;color:var(--green)" id="v3Return">2.6x</div>
+        <div style="font-size:11px;color:var(--muted)">5-year hold</div>
+      </div>
       <div style="width:1px;height:48px;background:var(--line)"></div>
-      <div style="text-align:center"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600">Mgmt plan return</div><div style="font-size:28px;font-weight:700;margin-top:4px;color:var(--red)" id="v3MgmtReturn">2.03x</div><div style="font-size:11px;color:var(--muted)">Modeled</div></div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:600;letter-spacing:0.04em">Mgmt plan return</div>
+        <div style="font-size:28px;font-weight:700;margin-top:4px;color:var(--red)" id="v3MgmtReturn">2.0x</div>
+        <div style="font-size:11px;color:var(--muted)">margin compressed</div>
+      </div>
     </div>
   </div>
 
+  <!-- Head to head + chart -->
   <div class="row col2" style="margin-bottom:24px">
+    <!-- Head to head table -->
     <div class="card">
-      <div class="section-title" style="margin-bottom:14px">Head To Head</div>
-      <div class="assumption-tag">MODELED SCENARIOS</div>
+      <div class="section-title" style="margin-bottom:14px">Head to head — similar revenue range, very different outcomes</div>
       <table>
         <thead>
-          <tr><th></th><th style="color:var(--red)">Mgmt plan</th><th style="color:var(--green)">BCDI plan</th></tr>
+          <tr>
+            <th></th>
+            <th style="color:var(--red)">Mgmt plan</th>
+            <th style="color:var(--green)">BCDI plan</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td style="color:var(--muted);font-size:12px">Growth strategy</td><td style="font-size:12px">Flat 20.5% annual growth</td><td style="font-size:12px">Phased 12%, 16%, 20%, 22%, 22%</td></tr>
-          <tr><td style="color:var(--muted);font-size:12px">DTC mix year 5</td><td style="color:var(--red);font-weight:600">About 42%</td><td style="color:var(--green);font-weight:600">About 62%</td></tr>
+          <tr><td style="color:var(--muted);font-size:12px">Growth strategy</td><td style="font-size:12px">Flat 20.5%/yr, wholesale doubles</td><td style="font-size:12px">Phased 12% to 22%, fix retention first</td></tr>
+          <tr><td style="color:var(--muted);font-size:12px">DTC mix year 5</td><td style="color:var(--red);font-weight:600">~42%</td><td style="color:var(--green);font-weight:600">~62%</td></tr>
           <tr><td style="color:var(--muted);font-size:12px">EBITDA margin</td><td style="color:var(--red);font-weight:600">8%</td><td style="color:var(--green);font-weight:600">11%</td></tr>
           <tr><td style="color:var(--muted);font-size:12px">Year-5 revenue</td><td id="v3MgmtRev">$299.8M</td><td id="v3BcdiRev">$273.8M</td></tr>
           <tr><td style="color:var(--muted);font-size:12px">Year-5 EBITDA</td><td id="v3MgmtEbitda" style="color:var(--red);font-weight:600">$24.0M</td><td id="v3BcdiEbitda" style="color:var(--green);font-weight:600">$30.1M</td></tr>
-          <tr style="background:#fafafa"><td style="color:var(--muted);font-size:12px;font-weight:700">Exit value</td><td id="v3MgmtExit" style="color:var(--red);font-weight:700;font-size:16px">$239.8M</td><td id="v3BcdiExit" style="color:var(--green);font-weight:700;font-size:16px">$301.2M</td></tr>
-          <tr style="background:#fafafa"><td style="color:var(--muted);font-size:12px;font-weight:700">Return on $118M</td><td id="v3MgmtRetTd" style="color:var(--red);font-weight:700;font-size:18px">2.03x</td><td id="v3BcdiRetTd" style="color:var(--green);font-weight:700;font-size:18px">2.55x</td></tr>
-          <tr><td style="color:var(--muted);font-size:12px">Hits $300M?</td><td style="color:var(--amber);font-size:12px">Near target only - $299.8M</td><td style="color:var(--muted);font-size:12px">No - $273.8M</td></tr>
+          <tr style="background:#fafafa"><td style="color:var(--muted);font-size:12px;font-weight:700">Exit value</td><td id="v3MgmtExit" style="color:var(--red);font-weight:700;font-size:16px">$240M</td><td id="v3BcdiExit" style="color:var(--green);font-weight:700;font-size:16px">$301M</td></tr>
+          <tr style="background:#fafafa"><td style="color:var(--muted);font-size:12px;font-weight:700">Return on $118M</td><td id="v3MgmtRetTd" style="color:var(--red);font-weight:700;font-size:18px">2.0x</td><td id="v3BcdiRetTd" style="color:var(--green);font-weight:700;font-size:18px">2.6x</td></tr>
+          <tr><td style="color:var(--muted);font-size:12px">Hits $300M?</td><td style="color:var(--amber);font-size:12px">Near miss — $299.8M at poor margin</td><td style="color:var(--muted);font-size:12px">No — $273.8M at better margin</td></tr>
         </tbody>
       </table>
+      <div style="margin-top:14px;padding:12px 14px;background:#fef9c3;border:1px solid #fde047;border-radius:8px;font-size:12px;color:#854d0e;line-height:1.6">
+        <strong>The $61M question:</strong> Management gets to about $300M but exits at $240M. BCDI reaches $274M and exits at $301M. Revenue is not the goal — profitable revenue is.
+      </div>
     </div>
 
+    <!-- Revenue path chart -->
     <div class="card">
-      <div class="section-title" style="margin-bottom:4px">Revenue Path</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:14px">The chart compares management, BCDI, and the exact required path to $300M.</div>
+      <div class="section-title" style="margin-bottom:4px">Revenue path — BCDI vs management vs required</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Management gets to about $300M at 8% margin. BCDI reaches $274M at 11% margin. Higher quality growth = better exit despite lower revenue.</div>
       <div id="p3Chart"></div>
+      <div class="legend" style="margin-top:12px">
+        <div class="legend-item"><div class="dot" style="background:#b91c1c"></div>Management (20.5% flat, 8% margin)</div>
+        <div class="legend-item"><div class="dot" style="background:#0f766e"></div>BCDI (phased 12% to 22%, 11% margin)</div>
+        <div class="legend-item"><div class="dot" style="background:#d1d5db"></div>Required $300M path (20.5% CAGR)</div>
+      </div>
     </div>
   </div>
 
-  <div class="section-title" style="margin-bottom:4px">Modeled Conditions For Success</div>
-  <div style="font-size:13px;color:var(--muted);margin-bottom:16px">These are investment conditions, not PDF facts.</div>
+  <hr>
+
+  <!-- What needs to be true -->
+  <div class="section-title" style="margin-bottom:4px">Three things that must be true for the BCDI plan to work</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:16px">These are the conditions on which we'd invest. Not nice-to-haves — actual milestones.</div>
+  <div class="row col3" style="margin-bottom:24px">
+    <div class="card" style="border-left:4px solid var(--green)">
+      <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 1 — Year 1</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Fix the leaky bucket</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Retention improves from 31% toward 40%+. Every 5pt gain saves ~$2-3M/year in CAC. Loyalty program, post-purchase engagement, community — diagnosing why each cohort is less loyal than the last is the first 90 days.</div>
+      <div style="margin-top:12px;padding:8px 12px;background:var(--lightgreen);border-radius:6px;font-size:12px;color:var(--green);font-weight:600" id="retSavings"></div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--accent)">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 2 — Years 1–3</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Protect DTC, be surgical on wholesale</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">REI yes. Discount retail no. DTC stays at 60%+ to protect margin and customer ownership. Board approval required for any wholesale expansion above agreed thresholds. This is not a ban on wholesale — it's a guardrail.</div>
+    </div>
+    <div class="card" style="border-left:4px solid var(--amber)">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 3 — Years 1–2</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Back the new CEO through the turnaround</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Lindsay Shumlas in role since late 2024. New CMO and SVP Product also in place. BCDI embeds portfolio ops support for the first 18 months. Milestone agreements set upfront — clear targets, clear accountability.</div>
+    </div>
+  </div>
+
+  <!-- Scenario sensitivity -->
+  <div class="section-title" style="margin-bottom:12px">Scenario sensitivity — what the range of outcomes looks like</div>
   <div class="row col3">
-    <div class="card" style="border-left:4px solid var(--green)"><div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 1</div><div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Improve retention</div><div style="font-size:13px;color:var(--muted);line-height:1.7">The first modeled priority is reversing the retention decline. Even a moderate improvement has meaningful CAC payback.</div><div style="margin-top:12px;padding:8px 12px;background:var(--lightgreen);border-radius:6px;font-size:12px;color:var(--green);font-weight:600" id="retSavings"></div></div>
-    <div class="card" style="border-left:4px solid var(--accent)"><div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 2</div><div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Protect DTC mix</div><div style="font-size:13px;color:var(--muted);line-height:1.7">The modeled thesis assumes DTC remains closer to 60% than 40%, preserving both margin and customer ownership.</div></div>
-    <div class="card" style="border-left:4px solid var(--amber)"><div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Condition 3</div><div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px">Govern rollout tightly</div><div style="font-size:13px;color:var(--muted);line-height:1.7">Any wholesale expansion should be treated as a controlled lever rather than the default growth engine.</div></div>
+    <div class="card-red">
+      <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.05em">Downside — wholesale doubles blindly</div>
+      <div style="font-size:40px;font-weight:700;color:var(--red);margin:10px 0 4px">1.4x</div>
+      <div style="font-size:12px;color:#991b1b;line-height:1.7;margin-bottom:12px">Retention keeps falling. Brand weakens. Margin compresses. This is what happens if management gets what they want.</div>
+      <div style="font-size:12px;color:#991b1b;background:#fee2e2;padding:10px;border-radius:6px;line-height:1.7">
+        Revenue $200M &nbsp;·&nbsp; Margin 8%<br>
+        EBITDA $16M &nbsp;·&nbsp; Exit $160M
+      </div>
+    </div>
+    <div class="card-blue" style="border:2px solid #93c5fd">
+      <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.05em">Base case — moderate execution</div>
+      <div style="font-size:40px;font-weight:700;color:#1d4ed8;margin:10px 0 4px">2.1x</div>
+      <div style="font-size:12px;color:#1e40af;line-height:1.7;margin-bottom:12px">Some retention improvement. Selective wholesale. Growth stabilizes. This is the floor we're underwriting to — not the ceiling.</div>
+      <div style="font-size:12px;color:#1e40af;background:#dbeafe;padding:10px;border-radius:6px;line-height:1.7">
+        Revenue $250M &nbsp;·&nbsp; Margin 10%<br>
+        EBITDA $25M &nbsp;·&nbsp; Exit $250M
+      </div>
+    </div>
+    <div class="card-green">
+      <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.05em">Upside — full plan executes</div>
+      <div style="font-size:40px;font-weight:700;color:var(--green);margin:10px 0 4px">3.1x</div>
+      <div style="font-size:12px;color:#166534;line-height:1.7;margin-bottom:12px">Retention fixed. Smart wholesale. International activates. New CEO executes. Growing the business literally triples the foundation's annual giving.</div>
+      <div style="font-size:12px;color:#166534;background:#dcfce7;padding:10px;border-radius:6px;line-height:1.7">
+        Revenue $300M &nbsp;·&nbsp; Margin 12%<br>
+        EBITDA $36M &nbsp;·&nbsp; Exit $360M
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════════════════ PAGE 4 ═══ -->
 <div id="p4" class="page">
-  <div class="page-title">Audit</div>
-  <div class="page-sub">This page separates case facts, derived math, and modeled assumptions so the tool is defensible in an interview setting.</div>
+  <div class="page-title">Deep Dive</div>
+  <div class="page-sub">Six interactive tools for exploring the investment thesis. Adjust any input to stress-test the analysis.</div>
 
+  <!-- ── SECTION 1: TRADEOFF EXPLORER ── -->
   <div class="card" style="margin-bottom:20px">
     <div class="section-title" style="margin-bottom:4px">Channel Tradeoff Explorer</div>
-    <div class="assumption-tag">SENSITIVITY TOOL</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:20px">This module is illustrative. It shows how DTC mix and EBITDA margin change exit value under the modeled BCDI growth path.</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px">Move the DTC slider. Watch the margin, exit value, and return update live. This is the $61M decision in real time.</div>
     <div class="row col2" style="align-items:start">
       <div>
-        <div class="slider-block"><div class="slider-row"><span class="slider-label">DTC mix</span><span class="slider-val" id="t4Dtc">58%</span></div><input type="range" id="st4Dtc" min="30" max="80" step="1" value="58" oninput="renderTradeoff()"></div>
-        <div class="slider-block"><div class="slider-row"><span class="slider-label">EBITDA margin assumption</span><span class="slider-val" id="t4Margin">10%</span></div><input type="range" id="st4Margin" min="5" max="15" step="0.5" value="10" oninput="renderTradeoff()"></div>
+        <div class="slider-block">
+          <div class="slider-row">
+            <span class="slider-label">DTC mix</span>
+            <span class="slider-val" id="t4Dtc">58%</span>
+          </div>
+          <input type="range" id="st4Dtc" min="30" max="80" step="1" value="58" oninput="renderTradeoff()">
+          <div class="slider-desc">Wholesale fills the remainder. Higher DTC = better margin + customer ownership.</div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-row">
+            <span class="slider-label">EBITDA margin assumption</span>
+            <span class="slider-val" id="t4Margin">10%</span>
+          </div>
+          <input type="range" id="st4Margin" min="5" max="15" step="0.5" value="10" oninput="renderTradeoff()">
+          <div class="slider-desc">DTC at 60%+: realistic 11-12%. Wholesale-heavy: 7-8%. Current: 10%.</div>
+        </div>
         <div style="margin-top:16px;padding:14px;background:#f9fafb;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.7" id="t4Insight">-</div>
       </div>
       <div>
         <div class="row col2" style="gap:12px;margin-bottom:12px">
-          <div class="card-sm" style="text-align:center"><div class="stat-label">Blended gross margin</div><div class="stat-value" id="t4BlendedMargin">-</div><div class="stat-sub">Illustrative only</div></div>
-          <div class="card-sm" style="text-align:center"><div class="stat-label">Year-5 exit value</div><div class="stat-value" id="t4Exit">-</div><div class="stat-sub">Uses modeled BCDI growth path</div></div>
-          <div class="card-sm" style="text-align:center"><div class="stat-label">Return multiple</div><div class="stat-value" id="t4Return">-</div><div class="stat-sub">On $118M entry</div></div>
-          <div class="card-sm" style="text-align:center"><div class="stat-label">Vs BCDI plan</div><div class="stat-value" id="t4Delta">-</div><div class="stat-sub">Exit difference</div></div>
+          <div class="card-sm" style="text-align:center">
+            <div class="stat-label">Blended gross margin</div>
+            <div class="stat-value" id="t4BlendedMargin">-</div>
+            <div class="stat-sub">DTC ~59% · Wholesale ~48%</div>
+          </div>
+          <div class="card-sm" style="text-align:center">
+            <div class="stat-label">Year-5 exit value</div>
+            <div class="stat-value" id="t4Exit">-</div>
+            <div class="stat-sub">BCDI at 11% margin = $301M</div>
+          </div>
+          <div class="card-sm" style="text-align:center">
+            <div class="stat-label">Return multiple</div>
+            <div class="stat-value" id="t4Return">-</div>
+            <div class="stat-sub">On $118M entry</div>
+          </div>
+          <div class="card-sm" style="text-align:center">
+            <div class="stat-label">vs BCDI plan</div>
+            <div class="stat-value" id="t4Delta">-</div>
+            <div class="stat-sub">Exit value difference</div>
+          </div>
         </div>
-        <div style="padding:14px;background:#f9fafb;border-radius:8px"><div id="t4MixBar"></div></div>
+        <!-- Visual margin bar -->
+        <div style="padding:14px;background:#f9fafb;border-radius:8px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Channel mix visual</div>
+          <div id="t4MixBar"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px">
+            <span style="color:var(--green)">DTC ~59% gross margin</span>
+            <span style="color:var(--red)">Wholesale ~48% gross margin</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- ── SECTION 2: TAM & MARKET POSITION ── -->
   <div class="card" style="margin-bottom:20px">
-    <div class="section-title" style="margin-bottom:4px">TAM Share Explorer</div>
-    <div class="derived-tag">CASE FACT + DERIVED</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">This section only uses the case TAM of $25B. It is a scale check, not a direct return model.</div>
+    <div class="section-title" style="margin-bottom:4px">TAM & Competitive Position</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Cotopaxi has 0.5% of a $25B market. Use the share slider to see what different market-penetration scenarios imply for revenue scale.</div>
     <div class="row col2" style="align-items:start">
       <div>
+        <!-- TAM bar -->
+        <div style="margin-bottom:16px">
+          <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">US Outdoor Apparel TAM — $25B</div>
+          <div style="position:relative;height:40px;background:#f3f4f6;border-radius:8px;overflow:hidden">
+            <div style="position:absolute;left:0;top:0;height:100%;width:3.6%;background:var(--accent);display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;font-weight:700;color:#fff;white-space:nowrap;padding:0 4px">NF ~$900M</span>
+            </div>
+            <div style="position:absolute;left:3.6%;top:0;height:100%;width:3%;background:#0f766e;display:flex;align-items:center;justify-content:center">
+              <span style="font-size:10px;font-weight:700;color:#fff;white-space:nowrap;padding:0 4px">Pat ~$750M</span>
+            </div>
+            <div style="position:absolute;left:6.6%;top:0;height:100%;width:1.2%;background:#b45309;display:flex;align-items:center;justify-content:center">
+              <span style="font-size:9px;font-weight:700;color:#fff;white-space:nowrap"></span>
+            </div>
+            <div style="position:absolute;left:7.8%;top:0;height:100%;width:0.5%;background:#b91c1c;border-right:2px solid #fff"></div>
+            <div style="position:absolute;left:8.3%;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted)">Cotopaxi 0.5% · about 92% untapped</div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
+            <div class="legend-item"><div class="dot" style="background:var(--accent)"></div>The North Face ~$900M</div>
+            <div class="legend-item"><div class="dot" style="background:#0f766e"></div>Patagonia ~$750M</div>
+            <div class="legend-item"><div class="dot" style="background:#b45309"></div>Arc'teryx ~$300M</div>
+            <div class="legend-item"><div class="dot" style="background:#b91c1c"></div>Cotopaxi $118M</div>
+          </div>
+        </div>
+        <!-- Share scenario slider -->
         <div class="slider-block" style="padding:14px;background:#f9fafb;border-radius:8px">
-          <div class="slider-row"><span class="slider-label">TAM share</span><span class="slider-val" id="tamShare">0.5%</span></div>
+          <div class="slider-row">
+            <span class="slider-label">If Cotopaxi captures _% of TAM</span>
+            <span class="slider-val" id="tamShare">0.5%</span>
+          </div>
           <input type="range" id="sTamShare" min="0.5" max="4" step="0.1" value="0.5" oninput="renderTam()">
           <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div style="text-align:center;padding:10px;background:#fff;border-radius:6px;border:1px solid var(--line)"><div style="font-size:11px;color:var(--muted)">Implied revenue</div><div style="font-size:20px;font-weight:700;color:var(--accent)" id="tamRevenue">$125M</div></div>
-            <div style="text-align:center;padding:10px;background:#fff;border-radius:6px;border:1px solid var(--line)"><div style="font-size:11px;color:var(--muted)">Vs $300M target</div><div style="font-size:20px;font-weight:700" id="tamVsPat">42%</div></div>
+            <div style="text-align:center;padding:10px;background:#fff;border-radius:6px;border:1px solid var(--line)">
+              <div style="font-size:11px;color:var(--muted)">Implied revenue</div>
+              <div style="font-size:20px;font-weight:700;color:var(--accent)" id="tamRevenue">$125M</div>
+            </div>
+            <div style="text-align:center;padding:10px;background:#fff;border-radius:6px;border:1px solid var(--line)">
+              <div style="font-size:11px;color:var(--muted)">vs Patagonia today</div>
+              <div style="font-size:20px;font-weight:700" id="tamVsPat">17%</div>
+            </div>
           </div>
-          <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6" id="tamNote">At 0.5% TAM share, Cotopaxi is roughly at today's scale. Reaching $300M would require about 1.2% share.</div>
+          <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6" id="tamNote">Cotopaxi is 10 years old. Patagonia took 40 years to reach about $750M. Reaching 1% of TAM equals $250M, which lines up with the base case.</div>
         </div>
       </div>
-      <div><div id="tamBubble"></div><div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">Current revenue implies about 0.47% share of a $25B TAM. The $250M base case is about 1.0% share and the $300M target is about 1.2% share.</div></div>
+      <div>
+        <!-- Competitive bubble chart SVG -->
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">Brand age vs estimated revenue (bubble = market presence)</div>
+        <div id="tamBubble"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">Cotopaxi at 10 years is where Patagonia was in the mid-1980s. The trajectory is the argument — not the current size.</div>
+      </div>
     </div>
   </div>
 
+  <!-- ── SECTION 3: MARKETING EFFICIENCY ── -->
   <div class="card" style="margin-bottom:20px">
-    <div class="section-title" style="margin-bottom:4px">Marketing Efficiency</div>
-    <div class="derived-tag">CASE FACT + SENSITIVITY</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">The chart uses the PDF trend data. The sliders show how CAC and marketing spend assumptions change the modeled burden.</div>
+    <div class="section-title" style="margin-bottom:4px">Marketing Efficiency — The $28M Problem</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">24% of revenue on marketing is high. CAC is rising. Retention is falling. These three trends together mean marketing is getting less efficient every dollar spent.</div>
     <div class="row col2" style="align-items:start">
-      <div><div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">CAC trend vs first-year retention</div><div id="mktChart"></div></div>
       <div>
-        <div class="slider-block"><div class="slider-row"><span class="slider-label">Target CAC</span><span class="slider-val" id="mktCac">$44</span></div><input type="range" id="sMktCac" min="20" max="60" step="1" value="44" oninput="renderMkt()"><div class="slider-desc">Current is $44. Any lower value is a modeled improvement assumption.</div></div>
-        <div class="slider-block"><div class="slider-row"><span class="slider-label">Marketing as % of revenue</span><span class="slider-val" id="mktPct">24%</span></div><input type="range" id="sMktPct" min="10" max="30" step="0.5" value="24" oninput="renderMkt()"><div class="slider-desc">Current is 24%, which equals about $28.3M on current revenue.</div></div>
+        <!-- CAC + retention trend chart -->
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em">CAC trend vs first-year retention rate</div>
+        <div id="mktChart"></div>
+        <div class="legend" style="margin-top:8px">
+          <div class="legend-item"><div class="dot" style="background:var(--red)"></div>CAC ($) — rising</div>
+          <div class="legend-item"><div class="dot" style="background:var(--accent)"></div>Year-1 retention (%) — falling</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em">What if CAC improves?</div>
+        <div class="slider-block">
+          <div class="slider-row">
+            <span class="slider-label">Target CAC</span>
+            <span class="slider-val" id="mktCac">$44</span>
+          </div>
+          <input type="range" id="sMktCac" min="20" max="60" step="1" value="44" oninput="renderMkt()">
+          <div class="slider-desc">Current: $44. BCDI target: $38. Year 1 baseline: $32.</div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-row">
+            <span class="slider-label">Marketing as % of revenue</span>
+            <span class="slider-val" id="mktPct">24%</span>
+          </div>
+          <input type="range" id="sMktPct" min="10" max="30" step="0.5" value="24" oninput="renderMkt()">
+          <div class="slider-desc">Current: 24% ($28.3M). Healthy DTC brand: 15-18%. If retention improves, marketing efficiency improves too.</div>
+        </div>
         <div style="margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div style="text-align:center;padding:12px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca"><div style="font-size:11px;color:var(--muted)">Current marketing spend</div><div style="font-size:22px;font-weight:700;color:var(--red)">$28.3M</div><div style="font-size:11px;color:var(--muted)">Derived from 24% of revenue</div></div>
-          <div style="text-align:center;padding:12px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0"><div style="font-size:11px;color:var(--muted)">Modeled marketing spend</div><div style="font-size:22px;font-weight:700;color:var(--green)" id="mktSavings">-</div><div style="font-size:11px;color:var(--muted)" id="mktSavingsSub">-</div></div>
+          <div style="text-align:center;padding:12px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca">
+            <div style="font-size:11px;color:var(--muted)">Current marketing spend</div>
+            <div style="font-size:22px;font-weight:700;color:var(--red)">$28.3M</div>
+            <div style="font-size:11px;color:var(--muted)">24% of $118M</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:#f0fdf4;border-radius:8px;border:1px solid #bbf7d0">
+            <div style="font-size:11px;color:var(--muted)">Revised marketing spend</div>
+            <div style="font-size:22px;font-weight:700;color:var(--green)" id="mktSavings">-</div>
+            <div style="font-size:11px;color:var(--muted)" id="mktSavingsSub">-</div>
+          </div>
         </div>
         <div style="margin-top:12px;padding:12px;background:#f9fafb;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6" id="mktInsight">-</div>
       </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="section-title" style="margin-bottom:4px">Case Integrity Audit</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Each key value is tagged by source and audit status so you can see what is factual, derived, or modeled.</div>
-    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-      <button onclick="filterAudit('all')" id="af-all" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:#fff">All</button>
-      <button onclick="filterAudit('fact')" id="af-fact" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Case facts</button>
-      <button onclick="filterAudit('derived')" id="af-derived" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Derived</button>
-      <button onclick="filterAudit('judgment')" id="af-judgment" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Modeled</button>
-      <button onclick="filterAudit('illustrative')" id="af-illustrative" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Illustrative</button>
+  <!-- ── SECTION 4: RISK RADAR ── -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="section-title" style="margin-bottom:4px">Risk Radar — Likelihood vs Impact</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Four key risks mapped by likelihood and impact. Click any risk to expand the mitigation approach.</div>
+    <div class="row col2" style="align-items:start">
+      <div>
+        <div id="riskRadar" style="position:relative;width:100%;padding-bottom:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafafa;cursor:pointer">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:8px;text-align:center;font-size:11px;color:var(--muted)">
+          <div>Low likelihood to high likelihood</div>
+          <div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px">
+          <span>High impact</span><span>Low impact</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:12px">Click a risk to expand mitigation</div>
+        <div id="riskCards"></div>
+      </div>
     </div>
-    <div id="auditTable"></div>
   </div>
+
+  <!-- ── SECTION 5: IMPACT FLYWHEEL ── -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="section-title" style="margin-bottom:4px">Impact Flywheel — Mission scales with revenue</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Unlike most brands, Cotopaxi's impact is legally committed — 1% of revenue to the foundation every year. Drag to any revenue milestone and see what the mission looks like.</div>
+    <div class="slider-block" style="max-width:600px">
+      <div class="slider-row">
+        <span class="slider-label">Revenue scenario</span>
+        <span class="slider-val" id="impactRev">$118M</span>
+      </div>
+      <input type="range" id="sImpactRev" min="118" max="360" step="1" value="118" oninput="renderImpact()">
+      <div class="slider-desc">Drag from today's $118M to base case $250M to upside $300M+. Watch the mission scale.</div>
+    </div>
+    <div class="row col4" style="margin-bottom:16px">
+      <div class="card-sm" style="text-align:center">
+        <div class="stat-label">Foundation giving / year</div>
+        <div class="stat-value t-green" id="impactGiving">$1.2M</div>
+        <div class="stat-sub">1% of revenue · 3rd party verified</div>
+      </div>
+      <div class="card-sm" style="text-align:center">
+        <div class="stat-label">vs today's giving</div>
+        <div class="stat-value" id="impactMultiple">1.0x</div>
+        <div class="stat-sub">Baseline: $1.18M/yr</div>
+      </div>
+      <div class="card-sm" style="text-align:center">
+        <div class="stat-label">Est. people assisted / yr</div>
+        <div class="stat-value" id="impactPeople">169K</div>
+        <div class="stat-sub">Scaled from FY2024 data</div>
+      </div>
+      <div class="card-sm" style="text-align:center">
+        <div class="stat-label">Carbon intensity</div>
+        <div class="stat-value t-green">&lt;1%</div>
+        <div class="stat-sub">Net zero target: 2040</div>
+      </div>
+    </div>
+    <!-- SDG cards -->
+    <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px">SDG Alignment</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="card-green" style="flex:1;min-width:160px">
+        <div style="font-size:20px;font-weight:800;color:var(--green);margin-bottom:4px">SDG 1</div>
+        <div style="font-size:13px;font-weight:600;color:#166534">No Poverty</div>
+        <div style="font-size:12px;color:#166534;margin-top:4px;line-height:1.5">Foundation grants directly fund poverty alleviation programs. 4.4M people assisted since founding.</div>
+      </div>
+      <div class="card-amber" style="flex:1;min-width:160px">
+        <div style="font-size:20px;font-weight:800;color:var(--amber);margin-bottom:4px">SDG 10</div>
+        <div style="font-size:13px;font-weight:600;color:#92400e">Reduced Inequalities</div>
+        <div style="font-size:12px;color:#92400e;margin-top:4px;line-height:1.5">Ethical sourcing, fair wages, supplier standards. Taiwan issue handled proactively — exactly the right behavior.</div>
+      </div>
+      <div class="card-blue" style="flex:1;min-width:160px">
+        <div style="font-size:20px;font-weight:800;color:#1d4ed8;margin-bottom:4px">SDG 12</div>
+        <div style="font-size:13px;font-weight:600;color:#1e40af">Responsible Consumption</div>
+        <div style="font-size:12px;color:#1e40af;margin-top:4px;line-height:1.5">100% recycled/repurposed materials. Repair program. Más Vida resale. Renovo upcycled. Deadstock: 101K yards diverted.</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px 14px;background:var(--lightgreen);border:1px solid #bbf7d0;border-radius:8px;font-size:12px;color:#166534;line-height:1.6">
+      <strong>The flywheel:</strong> Growing revenue grows the impact. Growing impact strengthens the brand. A stronger brand supports premium pricing. Premium pricing protects margin. Better margin funds more growth. This is the loop BCDI was built to back — and it's the reason this is not just a financial bet.
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: ASSUMPTIONS LOG ── -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="section-title" style="margin-bottom:4px">Analytical Framework — Key inputs and sourcing</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Every input categorized by source. Click any row to expand the rationale.</div>
+    <!-- Filter tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <button onclick="filterAssumptions('all')" id="af-all" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:#fff">All</button>
+      <button onclick="filterAssumptions('fact')" id="af-fact" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Case facts</button>
+      <button onclick="filterAssumptions('research')" id="af-research" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Verified research</button>
+      <button onclick="filterAssumptions('judgment')" id="af-judgment" style="padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--muted)">Modeled judgment</button>
+    </div>
+    <div id="assumptionsTable"></div>
+  </div>
+
 </div>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
